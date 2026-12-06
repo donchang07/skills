@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // NC 코드 빠른 검사기 v2 — DN Virtual Simulator의 「빠른 검사」를 흉내 낸 시연용 대역입니다.
-// 실제 시뮬레이터가 아닙니다. 형상 비교와 고정구 충돌은 sim_check.py가 맡습니다.
+// 실제 시뮬레이터가 아닙니다. 형상 비교와 고정구 충돌은 shape_check.mjs가 맡습니다.
 // 지원: G0 G1 G2 G3(I·J), G81 G82 G83 G84 G85 고정 사이클, G80, G98·G99, 주석 (OPERATION ..) (STOCK TOP Z..)
 // 사용법: node nc_check.mjs <파일.nc> [--json]
 import fs from "node:fs";

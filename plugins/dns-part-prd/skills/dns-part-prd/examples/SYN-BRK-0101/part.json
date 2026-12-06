@@ -1,0 +1,8 @@
+{
+  "note": "SYN-BRK-0101 도면 형상(합성). 좌표 원점은 기준 B(왼쪽 면)·C(아랫변)·A(바닥면) 모서리. 단위 mm",
+  "width": 120, "length": 80, "thickness": 20, "stock_margin": 2.5,
+  "pocket": { "box": [30, 90, 20, 60], "corner_r": 5, "depth": 6 },
+  "hole_dia": 8,
+  "through_holes": [[15, 12], [105, 12], [15, 68], [105, 68]],
+  "taps": [[60, 8], [60, 72]]
+}
