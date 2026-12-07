@@ -1,6 +1,6 @@
 # dns-to-prd 플러그인
 
-DN솔루션즈 업무 설명을 bkit용 PRD로 만드는 스킬입니다. to-prd의 절차·검사 스크립트를 그대로 쓰고, DN 도메인 팩(역할·통화·거점·기밀 등급·합성 데이터 원칙), 계산 모델 계약(CM-*), DN 점검 기준(DN-1~15), DN솔루션즈 웹 디자인 기준(`assets/dn-DESIGN.md`)과 로고 파일(`assets/logo/`)을 더합니다.
+DN솔루션즈 업무 설명을 bkit용 PRD로 만드는 스킬입니다. to-prd의 절차·검사 스크립트를 그대로 쓰고, DN 도메인 팩(역할·통화·거점·기밀 등급·합성 데이터 원칙), 계산 모델 계약(CM-*), DN 점검 기준(DN-1~16), DN솔루션즈 웹 디자인 기준(`assets/dn-DESIGN.md`)과 로고 파일(`assets/logo/`)을 더합니다.
 
 ## 설치 (Claude Code)
 
