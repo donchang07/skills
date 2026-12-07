@@ -1,6 +1,6 @@
 ---
 name: "dns-to-prd"
-description: "DN솔루션즈 업무 브리프·업무 설명을 bkit용 PRD로 만든다. to-prd 절차에 DN 역할·통화·거점·기밀 등급과 예측·시뮬레이션·최적화 계산 모델 계약(CM-*)을 더한다. DN솔루션즈 PRD 요청에 사용."
+description: "DN솔루션즈 업무 브리프·업무 설명을 bkit용 PRD로 만든다. to-prd 절차에 DN 역할·통화·거점·기밀 등급과 예측·시뮬레이션·최적화 계산 모델 계약(CM-*), DN솔루션즈 웹 디자인 기준을 더한다. DN솔루션즈 PRD 요청에 사용."
 ---
 
 # dns-to-prd — DN솔루션즈용 PRD 작성기
@@ -31,7 +31,7 @@ DN솔루션즈와 무관한 PRD 요청이면 to-prd를 쓰라고 안내한다.
    - 찾은 폴더에 `scripts/`(validate_prd.mjs·render_prd_html.mjs·check_output.mjs)가 없으면(동기화된 스킬 사본은 스크립트가 빠져 있을 수 있다) `git clone --depth 1 https://github.com/donchang07/skills /tmp/donchang-skills`로 받아 `TOPRD=/tmp/donchang-skills/skills/to-prd`로 바꾼다. 받을 수 없으면 검사 없이 진행하지 말고 보고에 "검사 스크립트 없음"을 쓴다.
 3. `TOPRD/SKILL.md` 전체를 읽고 그 Step 0~9를 그대로 따른다. 참고 파일·스크립트 경로는 `TOPRD` 기준이다(예: `node TOPRD/scripts/validate_prd.mjs`).
 4. 아래 DN 규칙은 to-prd의 해당 Step에 **추가로** 적용한다. to-prd 규칙과 부딪히면 to-prd의 검사 스크립트가 통과하는 쪽을 택하고, DN 내용은 사라지지 않게 다른 위치(11.3 제품 가정 또는 12·13장)로 옮긴다.
-5. PRD 메타에 `DN 오버레이: dns-to-prd v1.2`를 한 줄 더한다.
+5. PRD 메타에 `DN 오버레이: dns-to-prd v1.4`를 한 줄 더한다.
 
 ## Step 1 보강 — DN 도메인 팩 설치
 
@@ -136,6 +136,15 @@ to-prd 작업 메모(`_workspace/01_mapping.md`)에 세 표를 더한다.
 15. 데이터 필드 → 기밀 등급 → 열람 역할
 
 입력에 `docs/01-my-work.md`, `docs/02-ideas.md`, `docs/04-decision.md`(임원 실습 산출물)가 있으면 업무 브리프로 읽는다. `02-ideas.md`의 유형 표가 CM-\*의 출발점이다.
+
+## Step 3 보강 — DN 디자인 기준
+
+to-prd Step 3의 디자인 기준을 정하기 **전에** 다음을 한다. to-prd는 `docs/DESIGN.md`가 없을 때만 Apple 기본값을 복사하므로, DN 파일을 먼저 두면 to-prd 규칙을 바꾸지 않고 DN 디자인이 적용된다.
+
+1. `docs/DESIGN.md`가 없으면 이 스킬 폴더의 `assets/dn-DESIGN.md`를 `docs/DESIGN.md`로 복사한다.
+2. `docs/DESIGN.md`가 있고 앞부분 `name:`이 `Apple-design-analysis-pretendard`(to-prd 기본값)이면, 사용자가 일부러 고른 것이 아니므로 `assets/dn-DESIGN.md`로 바꾼다. 그 밖의 DESIGN.md(사용자가 둔 것, 사내 공식 가이드)는 덮어쓰지 않는다.
+3. 9장 시각 시스템에 `[기본값] DN솔루션즈 웹 디자인 시스템(dn-solutions.com 공개 페이지 기준, 확인일 2026-12-07)`으로 기록한다. 토큰 요약에는 DN Blue(#0B50F2), 검정 글자(#111111), Pretendard, 버튼·입력·표 모서리 0px, 태그 알약 30px을 쓴다.
+4. 화면 정의의 버튼은 DESIGN.md의 버튼 종류(주 파랑·기본 검정·선 파랑·선 회색)로 지정한다. 한 화면에 주 파랑 버튼은 하나다.
 
 ## Step 3 보강 — 11.7 계산 모델 계약
 
@@ -251,6 +260,7 @@ to-prd 독립 검토자에게 넘기는 기준에 아래를 더한다. 검토자
 | DN-12 | 예측 합격선이 범위의 명목 포함률보다 낮다 | Major |
 | DN-13 | 하위 칸·상태 문구에 시험용 이름 규칙이 있어 기밀 비노출·상태 SC를 E2E로 판정할 수 있다 | Blocker |
 | DN-14 | 합성 데이터 재현 규칙(난수 생성기, 뽑는 순서, 변환식)과 검사 실패 시 동작이 있다 | Major |
+| DN-15 | 9장 시각 시스템이 DN 디자인(`docs/DESIGN.md`가 dn-DESIGN 또는 사용자 지정)이고, 한 화면에 주 파랑 버튼이 하나다 | Minor |
 
 결함은 to-prd의 적대적 확인을 거쳐 확인된 것만 반영한다.
 
@@ -268,6 +278,7 @@ to-prd 저장 절차를 그대로 따른다. 추가로:
 - CM-* 합격 기준 테스트는 11.1 단위 테스트 명령에 포함하고 Check 단계에서 실행한다.
 - 계산 결과와 사람 확정 값은 다른 필드에 저장한다. 금액에는 통화 코드, 환산 값에는 환율 기준일을 붙인다.
 - 데이터는 data/ 의 합성 데이터만 쓴다. 기밀 등급 '제한' 데이터는 만들지 않는다.
+- UI는 docs/DESIGN.md(DN솔루션즈 웹 디자인)를 따른다. 신호색은 DN Blue(#0B50F2) 하나, 버튼·입력·표 모서리는 0px, 로고 이미지와 제품 사진은 넣지 않는다.
 - (정적 화면 실습일 때) index.html은 더블클릭으로 열려야 한다. type="module"·import·fetch를 쓰지 않고, data/data.js를 script 태그로 읽는다. 보조 스크립트와 서버는 Node.js로만 만든다.
 <!-- dns-to-prd:end -->
 ```
@@ -304,4 +315,6 @@ to-prd 보고 순서 뒤에 세 줄을 더한다. 현업 임원이 읽으므로 
 - v1.1(2026-11-12): 딜러 견적 테스트 PRD 결과 반영 — 검사 스크립트 확보, 공통 정의, 데이터 양 확인, 표기 규칙, 예측 합격선 70%, 역산 점검, 직접 판단 경로, DN-10~12.
 - v1.2(2026-11-13): 같은 PRD의 3차 재검토 결과 반영 — 재현 규칙과 검사 실패 시 동작, 월말 날짜, 시각 고정·만료 방법, 시험용 이름 규칙, 비밀번호 환경 변수 처리, 목록 동점 처리, DN-13~14.
 - v1.3(2026-12-07): 임원 실습 리허설 결과 반영 — 데이터 양 확인을 Node.js로, 실습 경량 규칙(더블클릭 동작, E2E 제외 시 [수동] 처리, Python 금지).
+- v1.4(2026-12-07): 디자인 기준을 Apple 기본값에서 DN솔루션즈 웹 디자인(`assets/dn-DESIGN.md`)으로 바꿈, DN-15.
+- `assets/dn-DESIGN.md` 출처: dn-solutions.com 공개 페이지와 `common.css?ver=20260611`(확인일 2026-12-07). 웹사이트가 바뀌면 값과 확인일을 고친다.
 - 같은 DN 피드백이 두 번 나오면 to-prd Step 9처럼 프로젝트 `_conventions.md`에 원리로 남기고, 여러 프로젝트에서 반복되면 이 스킬의 도메인 팩에 반영한다.
