@@ -1,3 +1,4 @@
+<!-- v1.7 개정(2026-12): Layout B(결론 상단 배치)와 사실 정리 원칙 반영. 바뀐 원문은 「원문:」 주석으로 남김. -->
 # 작업 규모에 맞춘 협업
 
 전체 개편, 신규 제작, 역할별 병렬 작업, 부분 재실행 때 읽는다. 공통 내용·브랜드·검증 계약은 Codex와 Claude Code에서 같다. Codex에서는 `$chang-ppt`, Claude Code에서는 `/chang-ppt`로 호출한다. 현재 환경에 제공된 역할·위임 도구만 사용하고, 위임 도구가 없으면 순차 실행하되 병렬 실행했다고 보고하지 않는다.
@@ -19,14 +20,18 @@
 
 | 에이전트 | 모델 | 맡는 일 | 쓰기 범위 |
 | --- | --- | --- | --- |
-| `chang-ppt-researcher` | sonnet | 주장별 근거·출처·확인 상태 | `{RUN}/01_*` |
+<!-- 원문: | `chang-ppt-researcher` | sonnet | 주장별 근거·출처·확인 상태 | `{RUN}/01_*` | -->
+| `chang-ppt-researcher` | sonnet | 주장별 근거·출처·확인 상태, 인용할 원문 문장(영어 원문 유지) | `{RUN}/01_*` |
 | `chang-ppt-story-designer` | opus | 원본 진단, 덱 논리, 장별 명세, 용어 사전, narrative 계약 | `{RUN}/01_designer_*`, `{RUN}/02_*` |
 | `chang-ppt-builder` | opus | 명세대로 PPTX 제작·수정 | 결과 PPTX, `{RUN}/03_*` |
-| `chang-ppt-qa` | sonnet | 렌더·정적 검사·명세 대조, 판정만 | `{RUN}/04_*`, `{RUN}/renders_v{N}/` |
+<!-- 원문: | `chang-ppt-qa` | sonnet | 렌더·정적 검사·명세 대조, 판정만 | `{RUN}/04_*`, `{RUN}/renders_v{N}/` | -->
+| `chang-ppt-qa` | sonnet | 렌더·정적 검사·명세 대조·제작자 해석 문구 검사, 판정만 | `{RUN}/04_*`, `{RUN}/renders_v{N}/` |
 
 플러그인으로 설치한 경우 에이전트 이름은 `chang-ppt:chang-ppt-builder`처럼 플러그인 이름이 앞에 붙는다. 사용 가능한 에이전트 목록에서 실제 이름을 확인해 호출하고, 하나도 없으면 같은 역할 정의를 기본 서브에이전트에 전달해 실행한 사실을 기록한다.
 
 부모(메인)가 공용 계약·통합·최종 판정과 사용자 보고를 소유한다. 같은 PPTX를 두 에이전트가 동시에 쓰지 않는다. QA는 제품을 고치지 않는다.
+
+모든 에이전트는 story-contract.md 「사실 정리 원칙」을 따른다. designer와 builder는 출처에 없는 해석·한계·제안·변론을 화면에 넣지 않는다. QA는 그런 문구를 발견하면 해당 장을 `실패`로 판정한다.
 
 ## 작업 폴더
 
@@ -40,7 +45,8 @@
 2. **조사·진단 (병렬)**: 한 메시지에서 `chang-ppt-researcher`와 (edit_deck이면) `chang-ppt-story-designer`의 진단을 함께 호출한다. 사용자 자료만으로 충분하고 새 사실 주장이 없으면 researcher를 생략한다.
 3. **설계**: `chang-ppt-story-designer`가 `02_designer_spec.md`와 용어 사전 `02_designer_terms.json`을 쓴다. 메인은 장별 한 줄 메시지 목록을 사용자에게 보여 주되, 사용자가 사전 검토를 원했을 때만 기다린다. 그 외에는 기존 승인 범위 안에서 바로 진행한다.
 4. **제작**: `chang-ppt-builder`가 결과 PPTX v1을 만든다.
-5. **검증**: `chang-ppt-qa`가 렌더·정적 검사·용어 순서 검사(`check_terms.py`)를 거쳐 `04_qa_report_v1.md`를 쓴다.
+<!-- 원문: 5. **검증**: `chang-ppt-qa`가 렌더·정적 검사·용어 순서 검사(`check_terms.py`)를 거쳐 `04_qa_report_v1.md`를 쓴다. -->
+5. **검증**: `chang-ppt-qa`가 렌더·정적 검사·용어 순서 검사(`check_terms.py`)·제작자 해석 문구 검사를 거쳐 `04_qa_report_v1.md`를 쓴다.
 6. **수정 반복**: `실패` 장이 있으면 수정 대상에 따라 builder(화면 문제) 또는 designer→builder(내용 문제)를 다시 호출하고 QA를 다시 돌린다. 수정·재검증은 최대 2회. 남은 실패는 통과로 바꾸지 않고 보고한다.
 7. **완료 (메인)**: 최종 PPTX 저장 → 렌더·QA 보고서 확정 → `{RUN}/05_manifest.json` 작성(원본·결과 SHA-256, 기준 스킬 경로, 렌더러·글꼴, 실제 확인한 슬라이드 ID와 담당, 통과/실패/not_run) → 사용자 보고.
 
